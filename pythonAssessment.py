@@ -101,6 +101,8 @@ print("First 10 words:", all_words[:10])
 
 #prints the number of times a word appears
 word_to_find = input("get the word count: ")
+while word_to_find.strip() == "":
+    word_to_find = input("No word entered. Enter a word: ")
 word_total = count_specific_word(article_text, word_to_find)
 print(f"{word_to_find} appears in the document {word_total} times")
 
