@@ -100,9 +100,7 @@ print("Total words found:", len(all_words))
 print("First 10 words:", all_words[:10])
 
 #prints the number of times a word appears
-word_to_find = input("get the word count: ")
-while word_to_find.strip() == "":
-    word_to_find = input("No word entered. Enter a word: ")
+word_to_find = "pie"
 word_total = count_specific_word(article_text, word_to_find)
 print(f"{word_to_find} appears in the document {word_total} times")
 
@@ -121,3 +119,12 @@ print(f"This document has {paragraph_total} paragraphs")
 #prints the number of sentences
 sentence_total = count_sentences(article_text)
 print(f"The document has {sentence_total} sentences")
+
+#counts the words in the article that are longer than ten letters
+long_word_total = 0
+word_position = 0
+while word_position < len(all_words):
+    if len(all_words[word_position]) > 10:
+        long_word_total += 1
+    word_position += 1
+print(f"The article has {long_word_total} words longer than ten letters")
